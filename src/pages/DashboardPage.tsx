@@ -87,11 +87,18 @@ export function DashboardPage() {
         subtitle="Track your active projects, launch AI analysis, and generate tool-specific development prompts."
         badge={<ModeBadge mode={data?.aiStatus?.mode} />}
         actions={
-          <Link to="/app/builder">
-            <Button>
-              <PlusCircle className="w-4 h-4" /> Create Project
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link to="/app/idea-validation">
+              <Button variant="secondary">
+                <Sparkles className="w-4 h-4" /> Validate Idea
+              </Button>
+            </Link>
+            <Link to="/app/builder">
+              <Button>
+                <PlusCircle className="w-4 h-4" /> Create Project
+              </Button>
+            </Link>
+          </div>
         }
       />
 

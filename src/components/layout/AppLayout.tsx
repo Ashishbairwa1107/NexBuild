@@ -20,6 +20,7 @@ import {
   Menu,
   X,
   CheckCheck,
+  Lightbulb,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useAuth } from '../../context/AuthContext';
@@ -70,6 +71,7 @@ export function AppLayout() {
 
   const navItems = [
     { label: 'Overview', to: '/app/dashboard', icon: LayoutDashboard },
+    { label: 'Idea Validation', to: '/app/idea-validation', icon: Lightbulb },
     { label: 'Create Project', to: '/app/builder', icon: PlusCircle },
     { label: 'My Projects', to: '/app/projects', icon: FolderKanban },
     { label: 'Domain Explorer', to: '/domains', icon: Compass },

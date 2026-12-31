@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Sparkles, ArrowRight, Wand2, Layers } from 'lucide-react';
 import { api } from '../services/api';
 import { useToast } from '../context/ToastContext';
@@ -8,21 +8,26 @@ import type { TechnologyDomain } from '../types';
 
 export function ProjectBuilderPage() {
   const [params] = useSearchParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const toast = useToast();
 
+  const handoff = (location.state as any)?.fromValidation;
+
   const [domains, setDomains] = useState<TechnologyDomain[]>([]);
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState(params.get('idea') || '');
-  const [primaryDomain, setPrimaryDomain] = useState(params.get('primary') || '');
+  const [name, setName] = useState(handoff?.name || '');
+  const [description, setDescription] = useState(handoff?.description || params.get('idea') || '');
+  const [primaryDomain, setPrimaryDomain] = useState(handoff?.primaryDomain || params.get('primary') || '');
   const [secondaryDomains, setSecondaryDomains] = useState<string[]>(
     params.get('secondary') ? params.get('secondary')!.split(',').filter(Boolean) : []
   );
   const [projectType, setProjectType] = useState('Full-Stack Application');
   const [experienceLevel, setExperienceLevel] = useState<'beginner' | 'intermediate' | 'advanced' | 'expert'>('intermediate');
   const [complexity, setComplexity] = useState<'low' | 'medium' | 'high' | 'enterprise'>('medium');
-  const [stackInput, setStackInput] = useState('');
-  const [additionalRequirements, setAdditionalRequirements] = useState('');
+  const [stackInput, setStackInput] = useState<string>(
+    Array.isArray(handoff?.preferredStack) ? handoff.preferredStack.join(', ') : ''
+  );
+  const [additionalRequirements, setAdditionalRequirements] = useState(handoff?.additionalRequirements || '');
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
   const [preview, setPreview] = useState<{

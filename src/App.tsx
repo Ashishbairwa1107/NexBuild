@@ -23,6 +23,7 @@ import { WorkflowBuilderPage } from './pages/WorkflowBuilderPage';
 import { DocumentationPage } from './pages/DocumentationPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { IdeaValidationPage } from './pages/IdeaValidationPage';
 
 export function App() {
   return (
@@ -49,6 +50,7 @@ export function App() {
               >
                 <Route index element={<Navigate to="/app/dashboard" replace />} />
                 <Route path="dashboard" element={<DashboardPage />} />
+                <Route path="idea-validation" element={<IdeaValidationPage />} />
                 <Route path="builder" element={<ProjectBuilderPage />} />
                 <Route path="projects" element={<MyProjectsPage />} />
                 <Route path="projects/:id" element={<ProjectWorkspacePage />} />
